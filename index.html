@@ -1,0 +1,159 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Namora comigo</title>
+  <style>
+    /* Reset básico */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Vídeo de fundo */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Conteúdo centralizado */
+    .conteudo {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      color: white;
+    }
+
+    /* Estilo do título */
+    .conteudo h1 {
+      font-size: 48px;
+      color: white;
+      text-shadow: 2px 2px 4px black;
+      margin-bottom: 30px;
+    }
+
+    /* Botões */
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s; /* animação de pulo */
+    }
+
+    #sim {
+      background-color: green;
+      color: white;
+    }
+
+    #nao {
+      position: absolute;
+      background-color: red;
+      color: white;
+    }
+
+    /* Mensagem do Não */
+    #mensagemNao {
+      position: absolute;
+      color: rgb(255, 3, 3);
+      font-weight: bold;
+      font-size: 16px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Áudio (sem autoplay, controlado via clique) -->
+  <audio id="musica" loop>
+    <source src="George Michael - Careless Whisper (Official Video).mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <!-- Vídeo de fundo -->
+  <video autoplay loop muted id="bg-video">
+    <source src="Fundo animado para vídeo Corações.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+
+  <!-- Conteúdo centralizado -->
+  <div class="conteudo">
+    <h1>Namora comigo?</h1>
+    <button id="sim">Sim</button>
+    <button id="nao">Não</button>
+    <div id="mensagemNao"></div>
+  </div>
+
+  <script>
+    const botaoSim = document.getElementById("sim");
+    const botaoNao = document.getElementById("nao");
+    const mensagem = document.getElementById("mensagemNao");
+    const musica = document.getElementById("musica");
+
+    const frases = [
+      "Me namora por favor😥",
+      "Será que não é melhor aceitar?",
+      "Eu faço tudo o que quiser😔",
+      "Pensa melhor 🥺",
+      "Eu vou ser a melhor pessoa para você😀",
+      "Por favor😭😭😭",
+      "Última chance de mudar de ideia"
+    ];
+
+    let contador = 0;
+
+    // Redireciona se clicar em SIM
+    botaoSim.addEventListener("click", () => {
+      musica.play(); // inicia a música
+      window.location.href = "https://youtu.be/nyuo9-OjNNg?si=u7ysxXfK1AvJztlJ";
+    });
+
+    // Evento do botão NÃO com efeito de pulo
+    botaoNao.addEventListener("click", () => {
+      musica.play(); // inicia a música
+
+      // Calcula posição aleatória dentro da tela
+      const maxX = window.innerWidth - botaoNao.offsetWidth;
+      const maxY = window.innerHeight - botaoNao.offsetHeight;
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+      
+      // Efeito de pulo
+      botaoNao.style.transform = "scale(1.2)";
+      setTimeout(() => {
+        botaoNao.style.transform = "scale(1)";
+      }, 200);
+
+      botaoNao.style.left = x + "px";
+      botaoNao.style.top = y + "px";
+
+      // Mensagem muda a cada clique
+      if (contador < frases.length) {
+        mensagem.textContent = frases[contador];
+        contador++;
+      } else {
+        mensagem.textContent = "Agora só resta clicar em Sim!";
+      }
+
+      // Posiciona a mensagem acima do botão
+      mensagem.style.left = x + "px";
+      mensagem.style.top = (y - 25) + "px";
+    });
+  </script>
+</body>
+</html>

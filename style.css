@@ -1,0 +1,89 @@
+ /* ===== Reset básico ===== */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* impede rolagem */
+  font-family: Arial, sans-serif;
+}
+
+/* ===== Vídeo de fundo ===== */
+#bg-video {
+  position: fixed;       
+  top: 0;
+  left: 0;
+  width: 100%;           
+  height: 100%;          
+  object-fit: cover;     
+  z-index: -1;           
+}
+
+/* ===== Conteúdo centralizado ===== */
+ .conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* alinha os elementos ao topo */
+  text-align: center;
+  color: white;
+  height: 100vh;
+  padding-top: 150px; /* ajusta altura do topo, título fica mais acima */
+}
+
+.conteudo h1 {
+  font-size: 48px;
+  color: white;
+  text-shadow: 2px 2px 4px black;
+  margin-bottom: 50px; /* aumenta espaço entre título e botões */
+}
+
+
+
+/* ===== Título ===== */
+.conteudo h1 {
+  font-size: 48px;
+  color: white;
+  text-shadow: 2px 2px 4px black;
+  margin-bottom: 30px; /* espaço entre título e botões */
+}
+
+/* ===== Botões ===== */
+button {
+  font-size: 18px;
+  padding: 10px 20px;
+  margin: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Botão SIM */
+#sim {
+  background-color: green;
+  color: white;
+}
+
+/* Botão NÃO */
+#nao {
+  position: absolute;     
+  background-color: red;
+  color: white;
+}
+
+/* Mensagens gerais */
+#mensagens {
+  margin-top: 30px;
+  font-size: 18px;
+  color: rgb(255, 0, 0);
+}
+
+/* Mensagem do botão NÃO */
+#mensagemNao {
+  position: absolute;
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  font-size: 16px;
+  pointer-events: none;
+}
